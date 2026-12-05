@@ -1,6 +1,6 @@
 // Minimal service worker so phones offer "Install app".
 // It only keeps the small wrapper page and icons; the website itself always loads live.
-var CACHE = "closet-shell-v1";
+var CACHE = "closet-shell-v2";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {

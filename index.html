@@ -26,17 +26,27 @@
 <body>
   <div id="loading">
     <img src="icon-192.png" alt="">
-    <div>Opening The Closet…</div>
-    <p style="font-size:13px;opacity:.8">Taking a while? <a id="direct" href="#">Open it directly</a></p>
+    <div id="msg">Opening The Closet…</div>
+    <p id="help" style="font-size:14px;opacity:.85;line-height:1.5">Taking a while? <a id="direct" href="#">Open it directly</a></p>
   </div>
 
   <script>
     // The Apps Script website this page shows. Change it here if the link ever changes.
     var APP_URL = "https://script.google.com/macros/s/AKfycby3EyypM9YocgGHOTzXtXngUL0iydX6QxlpKyysPL03BZg0_SRvDop90yiG24ts0hR9/exec";
 
-    document.getElementById("direct").href = APP_URL;
+    var d = document.getElementById("direct"); if (d) d.href = APP_URL;
     // Open the site as a normal page (not inside a frame) so Google sign-in works.
-    setTimeout(function () { window.location.replace(APP_URL); }, 300);
+    // Only jump to the site when launched from the installed home-screen app.
+    // In a normal browser tab, stay here so Chrome can offer "Install app".
+    var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if (installed) {
+      setTimeout(function () { window.location.replace(APP_URL); }, 300);
+    } else {
+      document.getElementById("msg").textContent = "Install The Closet";
+      document.getElementById("help").innerHTML =
+        'Tap Chrome\'s <b>⋮ menu → Install app</b> (or Add to Home screen).<br><br>' +
+        '<a href="' + APP_URL + '">Open The Closet now</a>';
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
@@ -44,7 +54,5 @@
       });
     }
   </script>
-</body>
-</html>
 </body>
 </html>
