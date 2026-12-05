@@ -30,14 +30,13 @@
     <p style="font-size:13px;opacity:.8">Taking a while? <a id="direct" href="#">Open it directly</a></p>
   </div>
 
-  <iframe id="app" title="The Closet" allow="clipboard-write"></iframe>
-
   <script>
     // The Apps Script website this page shows. Change it here if the link ever changes.
     var APP_URL = "https://script.google.com/macros/s/AKfycby3EyypM9YocgGHOTzXtXngUL0iydX6QxlpKyysPL03BZg0_SRvDop90yiG24ts0hR9/exec";
 
     document.getElementById("direct").href = APP_URL;
-    document.getElementById("app").src = APP_URL;
+    // Open the site as a normal page (not inside a frame) so Google sign-in works.
+    setTimeout(function () { window.location.replace(APP_URL); }, 300);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
